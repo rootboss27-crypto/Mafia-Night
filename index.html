@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mafia Night</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">MN</div>
+          <div class="brandText">
+            <div class="title">Mafia Night</div>
+            <div class="subtitle" id="roomMeta">Not connected</div>
+          </div>
+        </div>
+        <div class="topbarRight">
+          <div class="pill" id="phasePill">WAITING</div>
+          <div class="timer" id="phaseTimer">--:--</div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel">
+          <div class="panelHeader">
+            <div class="panelTitle">Lobby</div>
+            <div class="panelActions">
+              <button class="btn ghost" id="btnReconnect">Reconnect</button>
+            </div>
+          </div>
+
+          <div class="panelBody">
+            <div id="screenLobby" class="screen active">
+              <div class="grid2">
+                <div class="card">
+                  <div class="cardTitle">Create room</div>
+                  <label class="field">
+                    <span>Your name</span>
+                    <input id="createName" maxlength="20" placeholder="Host name" />
+                  </label>
+                  <button class="btn primary" id="btnCreate">Create room</button>
+                  <div class="hint">Share the Room Code with friends on the same Wi‑Fi/LAN.</div>
+                </div>
+                <div class="card">
+                  <div class="cardTitle">Join room</div>
+                  <label class="field">
+                    <span>Your name</span>
+                    <input id="joinName" maxlength="20" placeholder="Your name" />
+                  </label>
+                  <label class="field">
+                    <span>Room code</span>
+                    <input id="joinRoom" maxlength="6" placeholder="ABC123" />
+                  </label>
+                  <button class="btn primary" id="btnJoin">Join room</button>
+                  <div class="hint">Open multiple browser tabs to simulate players.</div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="card">
+                <div class="cardTitle">Players</div>
+                <div id="playerList" class="players"></div>
+                <div class="row">
+                  <button class="btn danger" id="btnStart">Start game (host)</button>
+                  <button class="btn" id="btnNext">Force next phase (host)</button>
+                </div>
+                <div class="hint" id="roleRatioHint"></div>
+              </div>
+            </div>
+
+            <div id="screenRole" class="screen">
+              <div class="center">
+                <div class="roleCard" id="roleCard">
+                  <div class="roleLabel">Your role</div>
+                  <div class="roleName" id="roleName">—</div>
+                  <div class="roleDesc" id="roleDesc">—</div>
+                </div>
+                <div class="hint">Keep your role secret. Night actions appear when relevant.</div>
+              </div>
+            </div>
+
+            <div id="screenNight" class="screen">
+              <div class="grid2">
+                <div class="card">
+                  <div class="cardTitle">Night actions</div>
+                  <div class="hint" id="nightHint">Choose carefully.</div>
+                  <div id="nightActions"></div>
+                </div>
+                <div class="card">
+                  <div class="cardTitle">Alive players</div>
+                  <div id="nightPlayers" class="players"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="screenVote" class="screen">
+              <div class="grid2">
+                <div class="card">
+                  <div class="cardTitle">Vote</div>
+                  <div class="hint">Tap a player to cast (or change) your vote. Ties eliminate nobody.</div>
+                  <div id="votePlayers" class="players"></div>
+                </div>
+                <div class="card">
+                  <div class="cardTitle">Status</div>
+                  <div class="resultBox" id="statusBox">Voting in progress…</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="screenResult" class="screen">
+              <div class="center">
+                <div class="resultCard">
+                  <div class="cardTitle">Results</div>
+                  <div id="resultLines" class="resultLines"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="screenGameOver" class="screen">
+              <div class="center">
+                <div class="resultCard">
+                  <div class="cardTitle">Game over</div>
+                  <div id="gameOverLines" class="resultLines"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel chatPanel">
+          <div class="panelHeader">
+            <div class="panelTitle">Discussion chat</div>
+            <div class="panelActions">
+              <div class="small" id="meMeta">—</div>
+            </div>
+          </div>
+          <div class="panelBody chatBody">
+            <div id="chatLog" class="chatLog"></div>
+          </div>
+          <div class="panelFooter">
+            <form id="chatForm" class="chatForm">
+              <input id="chatInput" placeholder="Type a message…" maxlength="500" autocomplete="off" />
+              <button class="btn primary" type="submit">Send</button>
+            </form>
+            <div class="hint">Chat is global. Voice chat can be added later.</div>
+          </div>
+        </aside>
+      </main>
+
+      <div id="toast" class="toast hidden"></div>
+      <div id="flash" class="flash hidden"></div>
+
+      <dialog id="modalBomber" class="modal">
+        <div class="modalInner">
+          <div class="modalTitle">Bomber choice</div>
+          <div class="hint" id="bomberHint">Pick one player to eliminate with you.</div>
+          <div id="bomberOptions" class="players"></div>
+          <div class="row">
+            <button class="btn ghost" id="btnBomberClose">Close</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+
+    <script src="./client.js"></script>
+  </body>
+</html>
+
